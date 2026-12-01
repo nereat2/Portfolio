@@ -758,6 +758,82 @@ nav.on-dark .nav-links a::after {
 }
 
 /* ─────────────────────────────────────────────
+   RECOGNITION
+───────────────────────────────────────────── */
+#recognition {
+  padding: 76px var(--pad) 100px;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  scroll-margin-top: 76px;
+}
+#recognition .section-label { margin: 0 0 20px; }
+.recog-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.recog-row {
+  display: grid;
+  grid-template-columns: 6rem 9rem minmax(0, 1fr) minmax(0, 12rem);
+  grid-template-areas: "year type venue project";
+  align-items: baseline;
+  column-gap: 24px;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.recog-year,
+.recog-type {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.recog-year { grid-area: year; }
+.recog-type { grid-area: type; }
+.recog-venue {
+  grid-area: venue;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: none;
+}
+.recog-project {
+  grid-area: project;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+  text-decoration: none;
+  text-align: right;
+}
+a.recog-venue,
+.recog-project { transition: color 0.2s; }
+a.recog-venue:hover,
+.recog-project:hover { color: var(--accent); }
+
+@media (max-width: 720px) {
+  #recognition {
+    padding: 64px var(--pad) 28px;
+    scroll-margin-top: 60px;
+  }
+  .recog-row {
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "year  type  type"
+      "venue venue project";
+    column-gap: 16px;
+    row-gap: 6px;
+    padding: 0.9rem 0;
+  }
+  .recog-venue { font-size: 1.125rem; }
+  .recog-project { font-size: 0.9375rem; }
+}
+
+/* ─────────────────────────────────────────────
    SHARED SECTION STYLES
 ───────────────────────────────────────────── */
 section { padding: 5.5rem 2.4rem; }
